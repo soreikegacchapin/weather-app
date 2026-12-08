@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>情報戦線ニコ ― 全商 情報処理検定2級 ビジネス情報部門 用語RPG</title>
+<!--
+  このファイルは「ひな形」です。直接開いても遊べません。
+  用語リスト案.csv と 主人公.jpg を埋め込んだ index.html は、
+  「用語リストを反映する.bat」をダブルクリックすると作られます。
+-->
+<style>
+:root{
+  --bg:#050a17; --panel:#0c1830; --line:#3a8dff; --line-dim:#21406f;
+  --white:#eef3fb; --blue:#2f6fe0; --red:#e5383b; --yellow:#f6c31b; --green:#36d399;
+  --text:#dce6f7; --muted:#8ea3c4;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  background-color:var(--bg); color:var(--text);
+  font-family:"Segoe UI","Hiragino Kaku Gothic ProN","BIZ UDPGothic","Meiryo",sans-serif;
+  overflow-x:hidden; -webkit-tap-highlight-color:transparent;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-2;
+  background-image:
+    radial-gradient(1px 1px at 20px 30px,#fff,transparent),
+    radial-gradient(1px 1px at 130px 80px,#bcd4ff,transparent),
+    radial-gradient(1.5px 1.5px at 210px 160px,#fff,transparent),
+    radial-gradient(1px 1px at 300px 40px,#9bc0ff,transparent),
+    radial-gradient(1px 1px at 60px 190px,#fff,transparent),
+    radial-gradient(1.5px 1.5px at 330px 120px,#ffe9a8,transparent);
+  background-size:360px 230px;
+  animation:drift 120s linear infinite;
+}
+body::after{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    linear-gradient(rgba(58,141,255,.05) 1px,transparent 1px) 0 0/40px 40px,
+    linear-gradient(90deg,rgba(58,141,255,.05) 1px,transparent 1px) 0 0/40px 40px,
+    radial-gradient(ellipse at 50% 0%,rgba(47,111,224,.25),transparent 60%);
+}
+@keyframes drift{to{background-position:-360px 230px}}
+
+#app{max-width:980px;margin:0 auto;padding:12px 12px 40px;min-height:100vh}
+.tag{font-family:Consolas,"Courier New",monospace;font-size:11px;letter-spacing:.18em;color:var(--line);text-transform:uppercase}
+.panel{
+  position:relative; background:linear-gradient(180deg,rgba(16,32,64,.92),rgba(9,19,40,.92));
+  border:1px solid var(--line-dim);
+  clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
+  padding:14px 16px;
+}
+.panel::before{content:"";position:absolute;left:0;top:0;width:60px;height:3px;background:var(--line)}
+.panel::after{content:"";position:absolute;right:0;bottom:0;width:60px;height:3px;background:var(--red)}
+h2{margin:.2em 0 .5em;font-size:22px;color:var(--white);letter-spacing:.05em}
+.muted{color:var(--muted);font-size:13px}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:linear-gradient(180deg,#24458a,#15295a); color:#fff; border:none;
+  padding:12px 26px; font-size:16px; font-weight:700; letter-spacing:.06em; cursor:pointer;
+  clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);
+  box-shadow:inset 0 0 0 1px var(--line); font-family:inherit; transition:filter .15s, transform .1s;
+}
+.btn:hover{filter:brightness(1.25)}
+.btn:active{transform:scale(.97)}
+.btn.red{background:linear-gradient(180deg,#e5383b,#a71d22)}
+.btn.yellow{background:linear-gradient(180deg,#ffd84a,#e0a800);color:#1a1300}
+.btn.ghost{background:rgba(20,40,80,.6)}
+.btn.small{padding:8px 16px;font-size:14px}
+.btn:disabled{filter:grayscale(1) brightness(.6);cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.center{text-align:center}
+
+/* ===== タイトル ===== */
+.title-screen{display:flex;flex-direction:column;align-items:center;gap:18px;padding-top:24px;text-align:center}
+.logo-sub{font-size:13px;color:var(--muted);letter-spacing:.12em}
+.logo h1{margin:6px 0 0;font-size:clamp(44px,10vw,84px);line-height:1;font-weight:900;letter-spacing:.04em;
+  color:var(--white);text-shadow:0 0 18px rgba(58,141,255,.7),3px 3px 0 #13306b}
+.logo h1 b{color:var(--yellow);margin-left:.1em;text-shadow:0 0 18px rgba(246,195,27,.6),3px 3px 0 #7a1418}
+.logo-en{font-family:Consolas,monospace;letter-spacing:.6em;color:var(--line);font-size:14px;margin-top:6px}
+.stripes{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.stripes i{display:block;width:60px;height:6px;transform:skewX(-30deg)}
+.hero-frame{width:220px;height:220px;position:relative;
+  clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);
+  background:linear-gradient(135deg,var(--line),var(--red));padding:4px}
+.hero-frame img{width:100%;height:100%;object-fit:cover;display:block;
+  clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:#cfd5dd}
+.title-btns{display:flex;flex-direction:column;gap:12px;min-width:260px}
+
+/* ===== HUD ===== */
+.hud{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.portrait{width:64px;height:64px;flex:none;border:2px solid var(--line);background:#cfd5dd;overflow:hidden;
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.hud-main{flex:1;min-width:0}
+.hud-name{font-size:18px;font-weight:800;color:var(--white)}
+.hud-name small{font-size:13px;color:var(--yellow);margin-left:8px;font-weight:700}
+.bar{height:10px;background:#0a1328;border:1px solid var(--line-dim);position:relative;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;width:0;transition:width .35s}
+.bar.exp i{background:linear-gradient(90deg,#2f6fe0,#7fc4ff)}
+.bar.hp i{background:linear-gradient(90deg,#1fb874,#7ff0b9)}
+.bar.hp.low i{background:linear-gradient(90deg,#e5383b,#ff8a8a)}
+.bar.ehp i{background:linear-gradient(90deg,#e5383b,#ff9a5a)}
+.bar.gauge i{background:linear-gradient(90deg,#f6c31b,#fff3a0)}
+.bar.gauge.full i{animation:glow .6s infinite alternate}
+@keyframes glow{to{filter:brightness(1.6)}}
+
+/* ===== 星図 ===== */
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin:12px 0}
+.sector{
+  text-align:left;cursor:pointer;color:var(--text);font-family:inherit;border:none;
+  background:linear-gradient(160deg,rgba(18,36,72,.95),rgba(8,16,34,.95));
+  box-shadow:inset 0 0 0 1px var(--line-dim), inset 4px 0 0 var(--c);
+  clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));
+  padding:14px 16px 14px 20px;transition:transform .15s, filter .15s;position:relative
+}
+.sector:hover{transform:translateY(-2px);filter:brightness(1.2)}
+.sector .tag{color:var(--c)}
+.st-title{font-size:19px;font-weight:800;color:var(--white);margin:2px 0}
+.st-area{font-size:13px;color:var(--muted)}
+.pips{display:flex;gap:4px;margin:10px 0 6px}
+.pips i{flex:1;height:6px;background:#1a2a48;transform:skewX(-30deg)}
+.pips i.on{background:var(--c);box-shadow:0 0 6px var(--c)}
+.st-foot{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.st-status{font-weight:800;color:var(--c)}
+.sector.locked{cursor:not-allowed;filter:grayscale(.9) brightness(.55)}
+.sector.locked:hover{transform:none}
+.nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+
+/* ===== モーダル ===== */
+.modal-bg{position:fixed;inset:0;background:rgba(2,6,16,.8);display:flex;align-items:center;justify-content:center;z-index:50;padding:12px}
+.modal{max-width:620px;width:100%;max-height:90vh;overflow:auto}
+.enemy-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.enemy-list div{text-align:center;font-size:11px;color:var(--muted)}
+.enemy-list svg{width:100%;height:70px}
+
+/* ===== バトル ===== */
+.battle{display:flex;flex-direction:column;gap:10px}
+.b-top{display:flex;align-items:center;gap:12px;padding:10px 14px}
+.b-top .grow{flex:1;min-width:0}
+.e-name{font-weight:800;color:var(--white);font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.field{position:relative;height:190px;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 60%,rgba(58,141,255,.18),transparent 60%);
+  border-top:1px solid var(--line-dim);border-bottom:1px solid var(--line-dim)}
+.field::before{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,transparent 49.8%,rgba(58,141,255,.25) 50%,transparent 50.2%),
+  linear-gradient(transparent 49.5%,rgba(58,141,255,.25) 50%,transparent 50.5%)}
+.reticle{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border:1px dashed rgba(58,141,255,.35);border-radius:50%}
+.enemy{position:absolute;left:50%;top:50%;width:170px;height:170px;margin:-85px 0 0 -85px;animation:hover 3s ease-in-out infinite}
+.enemy.boss{width:200px;height:200px;margin:-100px 0 0 -100px}
+.enemy svg{width:100%;height:100%;overflow:visible}
+@keyframes hover{50%{transform:translateY(-8px)}}
+.enemy.hit svg{animation:hit .35s}
+@keyframes hit{0%,100%{transform:none;filter:none}20%{transform:translateX(-8px);filter:brightness(3)}60%{transform:translateX(6px)}}
+.enemy.dead svg{animation:dead .9s forwards}
+@keyframes dead{0%{filter:brightness(3)}100%{transform:scale(1.4) rotate(8deg);opacity:0;filter:brightness(4) blur(4px)}}
+.boom{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px;border-radius:50%;
+  background:radial-gradient(circle,#fff,#ffd84a 30%,#ff6a2b 60%,transparent 70%);animation:boom .8s forwards}
+@keyframes boom{to{transform:scale(14);opacity:0}}
+.eye{animation:scan 2.4s ease-in-out infinite}
+@keyframes scan{0%,100%{transform:translateX(-6px)}50%{transform:translateX(6px)}}
+.beam{position:absolute;left:0;bottom:8%;height:6px;width:55%;transform-origin:left center;transform:rotate(-24deg) scaleX(0);
+  background:linear-gradient(90deg,rgba(255,90,209,0),#ff8be0 40%,#fff);box-shadow:0 0 12px #ff5ad1,0 0 24px #ff5ad1;animation:beam .35s forwards;border-radius:3px}
+@keyframes beam{60%{transform:rotate(-24deg) scaleX(1);opacity:1}100%{transform:rotate(-24deg) scaleX(1);opacity:0}}
+.dmgnum{position:absolute;font-family:Consolas,monospace;font-weight:900;font-size:30px;color:#fff;
+  text-shadow:0 0 8px #ff5ad1,2px 2px 0 #000;animation:float 1s forwards;pointer-events:none;white-space:nowrap}
+.dmgnum.crit{color:var(--yellow);font-size:36px}
+.dmgnum small{display:block;font-size:13px;letter-spacing:.2em}
+@keyframes float{to{transform:translateY(-50px);opacity:0}}
+.battle.shake{animation:shake .4s}
+@keyframes shake{20%{transform:translate(-8px,4px)}40%{transform:translate(7px,-5px)}60%{transform:translate(-5px,3px)}80%{transform:translate(4px,-2px)}}
+.redflash{position:fixed;inset:0;background:rgba(229,56,59,.35);pointer-events:none;animation:fade .45s forwards;z-index:40}
+@keyframes fade{to{opacity:0}}
+.b-mid{display:flex;gap:10px;flex-wrap:wrap}
+.pilot{display:flex;gap:10px;align-items:center;flex:1 1 300px;padding:10px 14px}
+.pilot .portrait{width:56px;height:56px}
+.pilot .info{flex:1;min-width:0;font-size:13px}
+.pilot .line{display:flex;justify-content:space-between;gap:8px}
+.skills{display:flex;gap:6px;flex-wrap:wrap;flex:1 1 300px;align-items:stretch}
+.skill{flex:1 1 calc(50% - 6px);min-width:120px;font-family:inherit;cursor:pointer;color:#fff;border:none;text-align:left;padding:7px 10px;font-size:13px;font-weight:700;
+  background:linear-gradient(180deg,#1f3c78,#132a57);box-shadow:inset 0 0 0 1px var(--line);
+  clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.skill small{display:block;font-weight:400;font-size:10.5px;color:#b9c9e6}
+.skill.burst{background:linear-gradient(180deg,#ffd84a,#e0a800);color:#1a1300}
+.skill.burst small{color:#4a3a00}
+.skill:disabled{filter:grayscale(1) brightness(.5);cursor:not-allowed}
+.skill.armed{animation:glow .5s infinite alternate}
+.qpanel{padding:14px 16px 16px}
+.q-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.combo{font-family:Consolas,monospace;font-weight:900;color:var(--yellow);font-size:14px}
+.q-text{margin:10px 0;color:var(--white);line-height:1.7}
+.q-text.A{font-size:17px}
+.q-text.B{font-size:28px;font-weight:900;text-align:center;letter-spacing:.04em}
+.timer{height:5px;background:#0a1328;margin-bottom:12px;overflow:hidden}
+.timer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--line),#9fd0ff);transform-origin:left}
+.timer.warn i{background:linear-gradient(90deg,var(--red),#ff9a9a)}
+.choices{display:grid;gap:8px}
+.choices.A{grid-template-columns:1fr 1fr}
+.ch{display:flex;gap:10px;align-items:center;text-align:left;font-family:inherit;color:var(--text);cursor:pointer;border:none;
+  background:linear-gradient(180deg,rgba(28,54,104,.9),rgba(16,32,66,.9));box-shadow:inset 0 0 0 1px var(--line-dim);
+  padding:12px 14px;font-size:15px;line-height:1.55;transition:box-shadow .12s, background .12s;min-height:52px}
+.choices.A .ch{font-size:17px;font-weight:700;color:var(--white)}
+.ch:hover:not(:disabled){box-shadow:inset 0 0 0 2px var(--line);background:linear-gradient(180deg,rgba(40,74,140,.95),rgba(22,44,90,.95))}
+.ch .k{flex:none;width:24px;height:24px;display:grid;place-items:center;font-family:Consolas,monospace;font-size:13px;background:var(--line);color:#001233;font-weight:900}
+.ch:disabled{cursor:default}
+.ch.correct{box-shadow:inset 0 0 0 2px var(--green);background:linear-gradient(180deg,rgba(20,110,70,.9),rgba(10,70,45,.9))}
+.ch.wrong{box-shadow:inset 0 0 0 2px var(--red);background:linear-gradient(180deg,rgba(130,25,30,.9),rgba(80,15,20,.9))}
+.ch.gone{opacity:.15;pointer-events:none}
+.fb{margin-top:12px;padding:12px 14px;line-height:1.7;font-size:15px;animation:pop .25s}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+.fb.ok{background:rgba(20,110,70,.25);border-left:4px solid var(--green)}
+.fb.ng{background:rgba(229,56,59,.15);border-left:4px solid var(--red)}
+.fb b.big{font-size:18px;margin-right:8px}
+.fb.ok b.big{color:var(--green)} .fb.ng b.big{color:#ff7b7d}
+.fb .term{color:var(--yellow);font-weight:800}
+.fb .sub{font-size:13px;color:var(--muted);margin:6px 0 0}
+.fb .next{margin-top:10px}
+
+/* ===== カットイン ===== */
+.cutin{position:fixed;inset:0;z-index:60;display:flex;align-items:center;pointer-events:none;background:rgba(2,6,16,.5);animation:fade 0.3s 1.5s forwards}
+.band{width:100%;height:150px;display:flex;align-items:center;gap:18px;padding:0 6vw;overflow:hidden;
+  background:linear-gradient(90deg,#13306b,#2f6fe0 50%,#13306b);border-top:4px solid var(--yellow);border-bottom:4px solid var(--red);
+  animation:band .35s ease-out}
+@keyframes band{from{transform:scaleY(0)}}
+.band img{height:140px;width:140px;object-fit:cover;object-position:50% 15%;animation:slide .4s ease-out}
+.band .cut-text{font-size:clamp(24px,5vw,44px);font-weight:900;color:#fff;font-style:italic;text-shadow:3px 3px 0 #0a1a3d;animation:slide .5s ease-out}
+@keyframes slide{from{transform:translateX(-80vw)}}
+.band.warn{background:repeating-linear-gradient(-45deg,#7a1418 0 30px,#4a0b0e 30px 60px);justify-content:center}
+.band.warn .cut-text{color:#ffd84a;font-style:normal;text-align:center;letter-spacing:.1em;animation:blink .4s 3 alternate}
+@keyframes blink{to{opacity:.3}}
+
+/* ===== リザルト ===== */
+.result h2{font-size:28px}
+.result.win h2{color:var(--yellow)}
+.result.lose h2{color:#ff7b7d}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0}
+.stat{background:rgba(10,20,44,.8);border:1px solid var(--line-dim);padding:8px 12px}
+.stat .v{font-size:22px;font-weight:900;color:var(--white);font-family:Consolas,monospace}
+.levelup{margin:12px 0;padding:12px;text-align:center;background:linear-gradient(90deg,transparent,rgba(246,195,27,.25),transparent);
+  border-top:1px solid var(--yellow);border-bottom:1px solid var(--yellow);animation:pop .4s}
+.levelup b{font-size:24px;color:var(--yellow);letter-spacing:.1em}
+.log{list-style:none;margin:8px 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.log li{background:rgba(10,20,44,.7);padding:8px 12px;border-left:4px solid var(--green);font-size:14px;line-height:1.6}
+.log li.ng{border-left-color:var(--red)}
+.log li .m{color:var(--muted);font-size:13px}
+
+/* ===== データバンク ===== */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tabs button{font-family:inherit;border:none;cursor:pointer;padding:7px 12px;font-size:13px;color:var(--text);background:#13244a;box-shadow:inset 0 0 0 1px var(--line-dim)}
+.tabs button.on{background:var(--blue);color:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.bank{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
+.card{background:rgba(12,24,50,.9);border:1px solid var(--line-dim);padding:10px 12px;font-size:13.5px;line-height:1.6}
+.card .t{font-size:16px;font-weight:800;color:var(--white);display:flex;justify-content:space-between;gap:8px}
+.card.lock .t{color:#5d6f90}
+.card .badge{font-size:10px;font-family:Consolas,monospace;padding:2px 6px;align-self:flex-start;white-space:nowrap}
+.badge.master{background:var(--yellow);color:#1a1300}
+.badge.weak{background:var(--red);color:#fff}
+.badge.got{background:var(--blue);color:#fff}
+.card .cnt{font-size:11px;color:var(--muted);margin-top:4px}
+.skill-list{list-style:none;padding:0;margin:8px 0;display:flex;flex-direction:column;gap:6px}
+.skill-list li{padding:8px 12px;background:rgba(10,20,44,.7);border-left:4px solid var(--line);font-size:14px}
+.skill-list li.lock{opacity:.5;border-left-color:#555}
+.sim-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+.sim-grid .btn{flex-direction:column;padding:14px}
+.sim-grid .btn small{font-weight:400;font-size:12px;opacity:.85}
+.name-in{flex:1;min-width:0;font-family:inherit;font-size:22px;font-weight:800;padding:10px 12px;color:#fff;
+  background:#0a1328;border:1px solid var(--line);outline:none}
+.name-in:focus{box-shadow:0 0 0 2px rgba(58,141,255,.5)}
+select{font-family:inherit;font-size:14px;background:#13244a;color:#fff;border:1px solid var(--line-dim);padding:6px}
+
+@media (max-width:600px){
+  .choices.A{grid-template-columns:1fr}
+  .field{height:160px}
+  .enemy{width:140px;height:140px;margin:-70px 0 0 -70px}
+  .enemy.boss{width:165px;height:165px;margin:-82px 0 0 -82px}
+  .q-text.B{font-size:24px}
+  .logo h1{white-space:nowrap}
+  .skill{flex:1 1 calc(25% - 6px);min-width:0;padding:6px 6px;font-size:11.5px;text-align:center}
+  .skill small{display:none}
+  .b-mid{gap:6px}
+  .ch{font-size:14px}
+  .enemy-list{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* ============================================================
+   データ（build.ps1 が CSV と画像から埋め込みます）
+   ============================================================ */
+const TERMS = [{"no":"1","area":"ハードウェア・ソフトウェア","term":"磁気ディスク装置","mean":"磁性体を塗った円盤を高速回転させ、磁気ヘッドでデータを読み書きする補助記憶装置。"},{"no":"2","area":"ハードウェア・ソフトウェア","term":"トラック","mean":"磁気ディスクの記録面にある、同心円状の記録の通り道。"},{"no":"3","area":"ハードウェア・ソフトウェア","term":"セクタ","mean":"トラックを放射状に分割した、データを読み書きする最小単位。"},{"no":"4","area":"ハードウェア・ソフトウェア","term":"シリンダ","mean":"複数枚の磁気ディスクで、同じ位置にあるトラックの集まり。アクセスアームを動かさずに読み書きできる範囲。"},{"no":"5","area":"ハードウェア・ソフトウェア","term":"磁気ヘッド","mean":"磁気ディスクの表面でデータの読み書きを行う部品。"},{"no":"6","area":"ハードウェア・ソフトウェア","term":"アクセスアーム","mean":"磁気ヘッドを目的のトラックまで移動させる部品。"},{"no":"7","area":"ハードウェア・ソフトウェア","term":"シーク時間","mean":"磁気ヘッドが目的のトラックまで移動するのにかかる時間。"},{"no":"8","area":"ハードウェア・ソフトウェア","term":"サーチ時間","mean":"目的のデータが磁気ヘッドの位置まで回転してくるのを待つ時間。回転待ち時間ともいう。"},{"no":"9","area":"ハードウェア・ソフトウェア","term":"アクセス時間","mean":"シーク時間・サーチ時間・データ転送時間を合計した、データの読み書きにかかる時間。"},{"no":"10","area":"ハードウェア・ソフトウェア","term":"解像度","mean":"ディスプレイやプリンタなどで、画像のきめ細かさを表す度合い。"},{"no":"11","area":"ハードウェア・ソフトウェア","term":"dpi","mean":"1インチあたりのドット数で表す、プリンタやスキャナの解像度の単位。"},{"no":"12","area":"ハードウェア・ソフトウェア","term":"ppi","mean":"1インチあたりの画素数で表す、ディスプレイやデジタル画像の解像度の単位。"},{"no":"13","area":"ハードウェア・ソフトウェア","term":"画素（ピクセル）","mean":"デジタル画像を構成する最小の点。"},{"no":"14","area":"ハードウェア・ソフトウェア","term":"RGB","mean":"光の三原色（赤・緑・青）を組み合わせて色を表す方法。ディスプレイの表示に使われる。"},{"no":"15","area":"ハードウェア・ソフトウェア","term":"CMYK","mean":"シアン・マゼンタ・イエロー・ブラックの4色を組み合わせて色を表す方法。印刷に使われる。"},{"no":"16","area":"ハードウェア・ソフトウェア","term":"BMP","mean":"画像を圧縮せずに点の集まりとして保存する、Windows標準の画像ファイル形式。"},{"no":"17","area":"ハードウェア・ソフトウェア","term":"JPEG","mean":"フルカラーの静止画を圧縮して保存する形式。写真に向くが、圧縮によって画質が少し劣化する。"},{"no":"18","area":"ハードウェア・ソフトウェア","term":"GIF","mean":"256色までの画像を保存する形式。簡単なアニメーションや透過も扱える。"},{"no":"19","area":"ハードウェア・ソフトウェア","term":"PNG","mean":"フルカラーの画像を画質を劣化させずに圧縮できる形式。透過も扱える。"},{"no":"20","area":"ハードウェア・ソフトウェア","term":"MPEG","mean":"動画や音声を圧縮して保存する形式。"},{"no":"21","area":"ハードウェア・ソフトウェア","term":"MIDI","mean":"電子楽器の演奏情報（音の高さ・長さ・強さなど）を記録する形式。"},{"no":"22","area":"ハードウェア・ソフトウェア","term":"MP3","mean":"音声データを高い圧縮率で圧縮する形式。"},{"no":"23","area":"ハードウェア・ソフトウェア","term":"CSV","mean":"データをカンマで区切って並べた、テキスト形式のファイル。"},{"no":"24","area":"ハードウェア・ソフトウェア","term":"テキストファイル","mean":"文字コードだけで構成された、文字として読めるファイル。"},{"no":"25","area":"ハードウェア・ソフトウェア","term":"バイナリファイル","mean":"画像や実行プログラムなど、文字以外のデータを含む2進数形式のファイル。"},{"no":"26","area":"ハードウェア・ソフトウェア","term":"圧縮","mean":"データの内容を保ったまま、ファイルの容量を小さくすること。"},{"no":"27","area":"ハードウェア・ソフトウェア","term":"解凍","mean":"圧縮したファイルを元の状態に戻すこと。展開ともいう。"},{"no":"28","area":"ハードウェア・ソフトウェア","term":"アーカイバ","mean":"複数のファイルを1つにまとめたり、圧縮・解凍したりするソフトウェア。"},{"no":"29","area":"ハードウェア・ソフトウェア","term":"ルートディレクトリ","mean":"階層型ファイル構造の最上位にあるディレクトリ。"},{"no":"30","area":"ハードウェア・ソフトウェア","term":"サブディレクトリ","mean":"あるディレクトリの下に作られたディレクトリ。"},{"no":"31","area":"ハードウェア・ソフトウェア","term":"拡張子","mean":"ファイル名の末尾に「.」に続けて付け、ファイルの種類を表す文字列。"},{"no":"32","area":"ハードウェア・ソフトウェア","term":"ワイルドカード","mean":"ファイル検索などで、任意の文字の代わりに使う記号（「*」や「?」）。"},{"no":"33","area":"ハードウェア・ソフトウェア","term":"プラグアンドプレイ","mean":"周辺機器を接続するだけで、OSが自動的に認識して設定を行う機能。"},{"no":"34","area":"ハードウェア・ソフトウェア","term":"デバイスドライバ","mean":"周辺機器をOSから制御するために必要なソフトウェア。"},{"no":"35","area":"ハードウェア・ソフトウェア","term":"OSS","mean":"ソースコードが公開され、自由に利用・改良・再配布できるソフトウェア。オープンソースソフトウェアの略。"},{"no":"36","area":"ハードウェア・ソフトウェア","term":"シェアウェア","mean":"一定期間は無料で試用でき、使い続ける場合に代金を支払うソフトウェア。"},{"no":"37","area":"システム開発・性能評価","term":"要件定義","mean":"利用者の要求を調査・分析し、システムに必要な機能を明確にする工程。"},{"no":"38","area":"システム開発・性能評価","term":"外部設計","mean":"画面や帳票など、利用者から見える部分を利用者の立場で設計する工程。"},{"no":"39","area":"システム開発・性能評価","term":"内部設計","mean":"外部設計をもとに、システム内部の処理やデータ構造を開発者の立場で設計する工程。"},{"no":"40","area":"システム開発・性能評価","term":"プログラム設計","mean":"内部設計をもとに、プログラムの構造や処理手順を詳しく設計する工程。"},{"no":"41","area":"システム開発・性能評価","term":"プログラミング","mean":"設計にしたがって、プログラム言語でプログラムを作成する工程。"},{"no":"42","area":"システム開発・性能評価","term":"単体テスト","mean":"モジュール（部品）ごとに、正しく動作するかを確認するテスト。"},{"no":"43","area":"システム開発・性能評価","term":"結合テスト","mean":"複数のモジュールを組み合わせて、データの受け渡しなどが正しく行われるかを確認するテスト。"},{"no":"44","area":"システム開発・性能評価","term":"システムテスト","mean":"システム全体が、要求された機能や性能を満たしているかを確認するテスト。総合テストともいう。"},{"no":"45","area":"システム開発・性能評価","term":"運用テスト","mean":"実際の業務と同じ環境で、利用者が問題なく使えるかを確認するテスト。"},{"no":"46","area":"システム開発・性能評価","term":"ブラックボックステスト","mean":"内部構造は考えず、入力に対して仕様どおりの出力が得られるかを確認するテスト。"},{"no":"47","area":"システム開発・性能評価","term":"ホワイトボックステスト","mean":"プログラムの内部構造に注目し、命令や分岐がすべて正しく動くかを確認するテスト。"},{"no":"48","area":"システム開発・性能評価","term":"ウォータフォールモデル","mean":"開発の工程を上流から下流へ順に進め、原則として前の工程に戻らない開発モデル。"},{"no":"49","area":"システム開発・性能評価","term":"プロトタイピングモデル","mean":"開発の早い段階で試作品を作り、利用者に確認してもらいながら進める開発モデル。"},{"no":"50","area":"システム開発・性能評価","term":"スパイラルモデル","mean":"システムをいくつかの部分に分け、設計・開発・テストを繰り返しながら段階的に完成させる開発モデル。"},{"no":"51","area":"システム開発・性能評価","term":"信頼性","mean":"システムが故障せずに安定して動き続ける度合い。MTBFで表す。"},{"no":"52","area":"システム開発・性能評価","term":"可用性","mean":"システムを必要なときに利用できる度合い。稼働率で表す。"},{"no":"53","area":"システム開発・性能評価","term":"保守性","mean":"故障が起きたときに、素早く復旧できる度合い。MTTRで表す。"},{"no":"54","area":"システム開発・性能評価","term":"MTBF","mean":"平均故障間隔。故障が修復されてから、次に故障するまでの平均時間。"},{"no":"55","area":"システム開発・性能評価","term":"MTTR","mean":"平均修復時間。故障してから修復が完了するまでの平均時間。"},{"no":"56","area":"システム開発・性能評価","term":"稼働率","mean":"システムが正常に動いている時間の割合。MTBF÷（MTBF＋MTTR）で求める。"},{"no":"57","area":"システム開発・性能評価","term":"フォールトトレラント","mean":"一部に障害が起きても、システム全体としては正常に動き続けられるようにする考え方。"},{"no":"58","area":"システム開発・性能評価","term":"フェールセーフ","mean":"障害が起きたとき、被害が広がらないよう安全な状態にシステムを停止・制御する考え方。"},{"no":"59","area":"システム開発・性能評価","term":"フェールソフト","mean":"障害が起きたとき、機能を縮小してでもシステムの運転を続ける考え方。"},{"no":"60","area":"システム開発・性能評価","term":"フールプルーフ","mean":"利用者が誤った操作をしても、システムに問題が起きないようにする考え方。"},{"no":"61","area":"システム開発・性能評価","term":"スループット","mean":"一定時間内にシステムが処理できる仕事の量。"},{"no":"62","area":"システム開発・性能評価","term":"レスポンスタイム","mean":"処理を依頼してから、最初の応答が返ってくるまでの時間。"},{"no":"63","area":"システム開発・性能評価","term":"ターンアラウンドタイム","mean":"処理を依頼してから、すべての結果を受け取るまでの時間。"},{"no":"64","area":"システム開発・性能評価","term":"ミラーリング","mean":"同じデータを2台以上のディスクに同時に書き込み、信頼性を高める方式。RAID1ともいう。"},{"no":"65","area":"システム開発・性能評価","term":"ストライピング","mean":"データを複数のディスクに分散して書き込み、読み書きを速くする方式。RAID0ともいう。"},{"no":"66","area":"システム開発・性能評価","term":"NAS","mean":"ネットワークに直接接続して使う、ファイル共有専用の記憶装置。"},{"no":"67","area":"通信ネットワーク","term":"有線LAN","mean":"LANケーブルを使って機器をつなぐLAN。"},{"no":"68","area":"通信ネットワーク","term":"無線LAN","mean":"電波を使って、ケーブルなしで機器をつなぐLAN。"},{"no":"69","area":"通信ネットワーク","term":"Wi-Fi","mean":"無線LANの規格に準拠し、機器どうしの相互接続が確認されていることを示す名称。"},{"no":"70","area":"通信ネットワーク","term":"SSID","mean":"無線LANのアクセスポイントを識別するための名前。"},{"no":"71","area":"通信ネットワーク","term":"アクセスポイント","mean":"無線LANの端末をネットワークに接続するための中継機器。"},{"no":"72","area":"通信ネットワーク","term":"ハブ","mean":"LANケーブルを差し込み、複数の機器をつなぐための集線装置。"},{"no":"73","area":"通信ネットワーク","term":"ルータ","mean":"異なるネットワークどうしを接続し、データの通り道を選んで中継する装置。"},{"no":"74","area":"通信ネットワーク","term":"パケット","mean":"通信のためにデータを一定の大きさに分割したもの。宛先などの情報が付けられる。"},{"no":"75","area":"通信ネットワーク","term":"プロトコル","mean":"コンピュータどうしが通信するための取り決め（約束事）。"},{"no":"76","area":"通信ネットワーク","term":"TCP/IP","mean":"インターネットで標準的に使われている通信プロトコルの組み合わせ。"},{"no":"77","area":"通信ネットワーク","term":"HTTP","mean":"WebサーバとWebブラウザの間で、Webページのデータをやり取りするためのプロトコル。"},{"no":"78","area":"通信ネットワーク","term":"FTP","mean":"ネットワーク上でファイルを転送するためのプロトコル。"},{"no":"79","area":"通信ネットワーク","term":"SMTP","mean":"電子メールを送信・転送するためのプロトコル。"},{"no":"80","area":"通信ネットワーク","term":"POP","mean":"メールサーバに届いた電子メールを、端末にダウンロードして受信するためのプロトコル。"},{"no":"81","area":"通信ネットワーク","term":"IMAP","mean":"電子メールをメールサーバ上に保存したまま、閲覧・管理するためのプロトコル。"},{"no":"82","area":"通信ネットワーク","term":"DHCP","mean":"ネットワークに接続した機器に、IPアドレスなどを自動的に割り当てるプロトコル。"},{"no":"83","area":"通信ネットワーク","term":"IPアドレス","mean":"ネットワーク上の機器を識別するための番号。"},{"no":"84","area":"通信ネットワーク","term":"IPv4","mean":"IPアドレスを32ビットで表す方式。"},{"no":"85","area":"通信ネットワーク","term":"IPv6","mean":"IPアドレスを128ビットで表す方式。アドレス不足を解消するために作られた。"},{"no":"86","area":"通信ネットワーク","term":"グローバルIPアドレス","mean":"インターネット上で重複しないよう管理されている、世界で一つだけのIPアドレス。"},{"no":"87","area":"通信ネットワーク","term":"プライベートIPアドレス","mean":"組織内のLANなどで、自由に割り当てて使えるIPアドレス。"},{"no":"88","area":"通信ネットワーク","term":"サブネットマスク","mean":"IPアドレスのうち、ネットワークアドレスの部分とホストアドレスの部分を区別するための値。"},{"no":"89","area":"通信ネットワーク","term":"ネットワークアドレス","mean":"IPアドレスのうち、どのネットワークに属しているかを表す部分。"},{"no":"90","area":"通信ネットワーク","term":"ホストアドレス","mean":"IPアドレスのうち、ネットワーク内の個々の機器を表す部分。"},{"no":"91","area":"通信ネットワーク","term":"MACアドレス","mean":"ネットワーク機器ごとに製造時に割り当てられる、固有の識別番号。"},{"no":"92","area":"通信ネットワーク","term":"DNS","mean":"ドメイン名とIPアドレスを対応づけて変換するしくみ。"},{"no":"93","area":"通信ネットワーク","term":"ドメイン名","mean":"IPアドレスの代わりに、インターネット上のコンピュータを文字で表した名前。"},{"no":"94","area":"通信ネットワーク","term":"NAT","mean":"プライベートIPアドレスとグローバルIPアドレスを相互に変換するしくみ。"},{"no":"95","area":"通信ネットワーク","term":"ピアツーピア","mean":"サーバを置かず、ネットワーク上のコンピュータどうしが対等な立場で通信する方式。"},{"no":"96","area":"通信ネットワーク","term":"クライアントサーバシステム","mean":"サービスを提供するサーバと、サービスを利用するクライアントに役割を分けたシステム。"},{"no":"97","area":"通信ネットワーク","term":"ストリーミング","mean":"音声や動画のデータを受信しながら、同時に再生する方式。"},{"no":"98","area":"通信ネットワーク","term":"VoIP","mean":"音声をパケットに変換し、IPネットワークで送受信する技術。IP電話などに使われる。"},{"no":"99","area":"通信ネットワーク","term":"cc","mean":"電子メールで、主な宛先以外の人にも同じメールを送る欄。受信者全員にアドレスが表示される。"},{"no":"100","area":"通信ネットワーク","term":"bcc","mean":"ほかの受信者にアドレスを知られずに、同じメールを送る欄。"},{"no":"101","area":"通信ネットワーク","term":"メーリングリスト","mean":"登録されたメンバー全員に、同じ電子メールを一斉に配信するしくみ。"},{"no":"102","area":"情報モラル・セキュリティ","term":"知的財産権","mean":"人の知的な創作活動によって生み出されたものを、創作者の財産として保護する権利の総称。"},{"no":"103","area":"情報モラル・セキュリティ","term":"産業財産権","mean":"特許権・実用新案権・意匠権・商標権の4つをまとめた呼び方。"},{"no":"104","area":"情報モラル・セキュリティ","term":"著作権","mean":"小説・音楽・絵画・プログラムなどの著作物を、創作者が独占的に利用できる権利。"},{"no":"105","area":"情報モラル・セキュリティ","term":"肖像権","mean":"自分の顔や姿を、無断で撮影されたり公開されたりしない権利。"},{"no":"106","area":"情報モラル・セキュリティ","term":"個人情報保護法","mean":"個人情報を扱う事業者に対し、適正な取り扱いを義務づけた法律。"},{"no":"107","area":"情報モラル・セキュリティ","term":"不正アクセス禁止法","mean":"他人のIDやパスワードを無断で使うなど、権限のないコンピュータへのアクセスを禁止する法律。"},{"no":"108","area":"情報モラル・セキュリティ","term":"ワンタイムパスワード","mean":"一度だけ使える、使い捨てのパスワード。"},{"no":"109","area":"情報モラル・セキュリティ","term":"生体認証","mean":"指紋・顔・静脈など、身体的な特徴を使って本人を確認する方法。"},{"no":"110","area":"情報モラル・セキュリティ","term":"多要素認証","mean":"知識・所持・生体など、異なる種類の要素を組み合わせて本人を確認する方法。"},{"no":"111","area":"情報モラル・セキュリティ","term":"シングルサインオン","mean":"一度の認証で、複数のサービスやシステムを利用できるようにするしくみ。"},{"no":"112","area":"情報モラル・セキュリティ","term":"アクセス権","mean":"ファイルやフォルダに対して利用者ごとに設定する、読み取りや書き込みなどの権限。"},{"no":"113","area":"情報モラル・セキュリティ","term":"暗号化","mean":"第三者に内容を読まれないよう、データを一定の規則で変換すること。"},{"no":"114","area":"情報モラル・セキュリティ","term":"復号","mean":"暗号化されたデータを元のデータに戻すこと。"},{"no":"115","area":"情報モラル・セキュリティ","term":"共通鍵暗号方式","mean":"暗号化と復号に同じ鍵を使う暗号方式。"},{"no":"116","area":"情報モラル・セキュリティ","term":"公開鍵暗号方式","mean":"暗号化と復号に、異なる鍵（公開鍵と秘密鍵）を使う暗号方式。"},{"no":"117","area":"情報モラル・セキュリティ","term":"電子署名","mean":"電子文書の作成者が本人であることと、内容が改ざんされていないことを証明するしくみ。"},{"no":"118","area":"情報モラル・セキュリティ","term":"認証局","mean":"公開鍵が本人のものであることを証明する、電子証明書を発行する機関。CAともいう。"},{"no":"119","area":"情報モラル・セキュリティ","term":"SSL/TLS","mean":"インターネット上の通信を暗号化し、安全にデータをやり取りするためのプロトコル。"},{"no":"120","area":"情報モラル・セキュリティ","term":"HTTPS","mean":"HTTPの通信をSSL/TLSで暗号化したプロトコル。"},{"no":"121","area":"情報モラル・セキュリティ","term":"ファイアウォール","mean":"外部のネットワークからの不正な侵入を防ぐため、通信を監視・制限するしくみ。"},{"no":"122","area":"情報モラル・セキュリティ","term":"セキュリティホール","mean":"ソフトウェアの設計ミスなどによって生じる、セキュリティ上の欠陥。"},{"no":"123","area":"情報モラル・セキュリティ","term":"ランサムウェア","mean":"データを暗号化するなどして使えなくし、元に戻すことと引き換えに金銭を要求する不正なソフトウェア。"},{"no":"124","area":"情報モラル・セキュリティ","term":"キーロガー","mean":"キーボードの入力内容を記録し、パスワードなどを盗み取るソフトウェア。"},{"no":"125","area":"情報モラル・セキュリティ","term":"ガンブラー","mean":"Webサイトを改ざんし、閲覧した利用者をウイルスに感染させる攻撃手法。"},{"no":"126","area":"情報モラル・セキュリティ","term":"ゼロデイ攻撃","mean":"セキュリティホールが見つかってから、修正プログラムが提供されるまでの間をねらった攻撃。"},{"no":"127","area":"情報モラル・セキュリティ","term":"DoS攻撃","mean":"サーバに大量のデータを送りつけて負荷をかけ、サービスを停止させる攻撃。"},{"no":"128","area":"情報モラル・セキュリティ","term":"なりすまし","mean":"他人のIDやパスワードを使い、その人のふりをして行動すること。"},{"no":"129","area":"情報モラル・セキュリティ","term":"ソーシャルエンジニアリング","mean":"電話での聞き出しや画面の盗み見など、人の心理的なすきを突いてパスワードなどを盗む手口。"},{"no":"130","area":"情報モラル・セキュリティ","term":"フィッシング詐欺","mean":"実在の企業などを装った偽のメールやWebサイトで、個人情報をだまし取る詐欺。"},{"no":"131","area":"情報モラル・セキュリティ","term":"トロイの木馬","mean":"役に立つソフトウェアを装ってコンピュータに入り込み、不正な動作をするソフトウェア。"},{"no":"132","area":"情報モラル・セキュリティ","term":"スパイウェア","mean":"利用者に気づかれないように個人情報などを集め、外部に送信するソフトウェア。"},{"no":"133","area":"データベース・表計算","term":"関係データベース","mean":"データを行と列からなる表の形で管理し、表どうしを関連づけて利用するデータベース。リレーショナルデータベースともいう。"},{"no":"134","area":"データベース・表計算","term":"DBMS","mean":"データベースの作成・管理・運用を行うためのソフトウェア。データベース管理システムの略。"},{"no":"135","area":"データベース・表計算","term":"テーブル","mean":"関係データベースで、データを行と列の形で管理する表。"},{"no":"136","area":"データベース・表計算","term":"レコード","mean":"表の中の1件分のデータ。表の「行」にあたる。"},{"no":"137","area":"データベース・表計算","term":"フィールド","mean":"表の中で、同じ種類のデータが入る項目。表の「列」にあたる。"},{"no":"138","area":"データベース・表計算","term":"主キー","mean":"表の中でレコードを一つに特定するための項目。値の重複や空欄は許されない。"},{"no":"139","area":"データベース・表計算","term":"複合キー","mean":"複数の項目を組み合わせて、レコードを一つに特定するキー。"},{"no":"140","area":"データベース・表計算","term":"外部キー","mean":"ほかの表の主キーを参照するための項目。"},{"no":"141","area":"データベース・表計算","term":"選択","mean":"表から、条件に合う行（レコード）だけを取り出す操作。"},{"no":"142","area":"データベース・表計算","term":"射影","mean":"表から、必要な列（フィールド）だけを取り出す操作。"},{"no":"143","area":"データベース・表計算","term":"結合","mean":"共通する項目をもとに、複数の表を1つの表にまとめる操作。"},{"no":"144","area":"データベース・表計算","term":"和","mean":"2つの表のレコードをすべて合わせて取り出す操作。重複するレコードは1つにまとめる。"},{"no":"145","area":"データベース・表計算","term":"差","mean":"一方の表にあり、もう一方の表にはないレコードを取り出す操作。"},{"no":"146","area":"データベース・表計算","term":"積","mean":"2つの表の両方に共通するレコードを取り出す操作。"},{"no":"147","area":"データベース・表計算","term":"相対参照","mean":"数式をコピーしたとき、コピー先に合わせて参照するセル番地が自動的に変わる参照方式。"},{"no":"148","area":"データベース・表計算","term":"絶対参照","mean":"数式をコピーしても、参照するセル番地が変わらないように固定する参照方式。"},{"no":"149","area":"データベース・表計算","term":"複合参照","mean":"行または列のどちらか一方だけを固定する参照方式。"},{"no":"150","area":"データベース・表計算","term":"クロス集計","mean":"2つの項目を縦と横に配置し、その組み合わせごとにデータを集計した表。"},{"no":"151","area":"ビジネス情報の活用","term":"ABC分析","mean":"商品などを売上高の多い順に並べ、累積構成比率によってA・B・Cのグループに分けて管理する手法。"},{"no":"152","area":"ビジネス情報の活用","term":"パレート図","mean":"項目を値の大きい順に並べた棒グラフと、その累積比率を表す折れ線グラフを組み合わせた図。"},{"no":"153","area":"ビジネス情報の活用","term":"Zグラフ","mean":"月々の値・累計・移動合計の3本の折れ線で、売上などの推移や傾向を表すグラフ。"},{"no":"154","area":"ビジネス情報の活用","term":"移動合計","mean":"その月を含む過去1年間（12か月）の合計値。長期的な傾向を見るのに使う。"},{"no":"155","area":"ビジネス情報の活用","term":"ヒストグラム","mean":"データをいくつかの区間に分け、区間ごとの度数を棒グラフで表した図。データのばらつきが分かる。"},{"no":"156","area":"ビジネス情報の活用","term":"散布図","mean":"2つの項目の値を縦軸と横軸にとって点で表し、関係（相関）を見るための図。"},{"no":"157","area":"ビジネス情報の活用","term":"正の相関","mean":"一方の値が大きくなると、もう一方の値も大きくなる関係。"},{"no":"158","area":"ビジネス情報の活用","term":"負の相関","mean":"一方の値が大きくなると、もう一方の値が小さくなる関係。"},{"no":"159","area":"ビジネス情報の活用","term":"回帰直線","mean":"散布図で、点の並びの傾向を最もよく表す直線。予測に使う。"},{"no":"160","area":"ビジネス情報の活用","term":"特性要因図","mean":"問題（特性）とその原因（要因）の関係を、魚の骨のような形に整理した図。"},{"no":"161","area":"ビジネス情報の活用","term":"ブレーンストーミング","mean":"「批判しない」「自由に発言する」「質より量」「他人の意見に便乗する」というルールで、アイデアを出し合う手法。"},{"no":"162","area":"ビジネス情報の活用","term":"KJ法","mean":"意見やアイデアをカードに書き出し、似たものをグループにまとめて整理する手法。"},{"no":"163","area":"ビジネス情報の活用","term":"レーダーチャート","mean":"複数の項目を放射状の軸にとり、全体のバランスを見るためのグラフ。"},{"no":"164","area":"ビジネス情報の活用","term":"ファンチャート","mean":"基準となる時点を100として、その後の数値の変化を比率で表した折れ線グラフ。"},{"no":"165","area":"ビジネス情報の活用","term":"線形計画法","mean":"限られた資源の中で、利益が最大（または費用が最小）になる組み合わせを求める手法。"},{"no":"166","area":"ビジネス情報の活用","term":"損益分岐点","mean":"売上高と費用が等しくなり、利益も損失も出ない点。"},{"no":"167","area":"ビジネス情報の活用","term":"固定費","mean":"売上高や生産量に関係なく、一定額かかる費用。"},{"no":"168","area":"ビジネス情報の活用","term":"変動費","mean":"売上高や生産量に比例して増減する費用。"}];
+const HERO = "data:image/jpeg;base64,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";
+
+/* ============================================================
+   ゲーム設定
+   ============================================================ */
+const SAVE_KEY = 'joho2-nico-rpg-v1';
+const STAGES = 6;            // 1宙域 = 通常戦5 + ボス戦1
+const HITS = 5;              // 通常の敵を倒すのに必要な命中数のめやす
+const TIME_LIMIT = 25;       // 1問の制限時間（秒）
+const CRIT_TIME = 6;         // この秒数以内に正解でクリティカル
+const SIM_COUNT = 10;        // シミュレーター訓練の問題数
+
+const SECTORS = [
+  {area:'ハードウェア・ソフトウェア', title:'ハードウェア宙域', code:'SECTOR 01', color:'#4fc3ff',
+   enemies:[['ピクセル・ドローン','drone'],['セクター・ウォーカー','walker'],['シーク・タレット','turret'],['アーカイブ・シップ','ship'],['ディスク・クラッシャー','walker']],
+   boss:['メガ・アーカイバー','boss']},
+  {area:'システム開発・性能評価', title:'開発工廠宙域', code:'SECTOR 02', color:'#7ee081',
+   enemies:[['バグ・ドローン','drone'],['テスト・ウォーカー','walker'],['スループット砲台','turret'],['スパイラル・シップ','ship'],['フェール・ナイト','walker']],
+   boss:['ウォータフォール・ゴーレム','boss']},
+  {area:'通信ネットワーク', title:'ネットワーク回廊', code:'SECTOR 03', color:'#c792ff',
+   enemies:[['パケット・ドローン','drone'],['ルーター・ウォーカー','walker'],['ポート・タレット','turret'],['ストリーム・シップ','ship'],['プロトコル・ナイト','walker']],
+   boss:['DNSハイジャッカー','boss']},
+  {area:'情報モラル・セキュリティ', title:'セキュリティ防衛線', code:'SECTOR 04', color:'#ff7a7a',
+   enemies:[['キーロガー・ドローン','drone'],['フィッシング・ウォーカー','walker'],['DoS砲台','turret'],['ランサム・シップ','ship'],['なりすまし・ナイト','walker']],
+   boss:['ゼロデイ・ファントム','boss']},
+  {area:'データベース・表計算', title:'データベース星雲', code:'SECTOR 05', color:'#ffd166',
+   enemies:[['レコード・ドローン','drone'],['フィールド・ウォーカー','walker'],['クエリ・タレット','turret'],['テーブル・シップ','ship'],['ジョイン・ナイト','walker']],
+   boss:['リレーション・コロッサス','boss']},
+  {area:'ビジネス情報の活用', title:'ビジネス分析宙域', code:'SECTOR 06', color:'#5ee0d0',
+   enemies:[['ヒストグラム・ドローン','drone'],['散布図ウォーカー','walker'],['パレート砲台','turret'],['Zグラフ・シップ','ship'],['ABCナイト','walker']],
+   boss:['ブレーンストーム・タイタン','boss']},
+  {area:null, title:'最終要塞 ブラックボックス', code:'FINAL', color:'#ff4fa0',
+   enemies:[['要塞防衛ドローン','drone'],['要塞ガード','walker'],['要塞主砲','turret'],['要塞護衛艦','ship'],['ブラック・ナイト','walker']],
+   boss:['マスターサーバー・Ω','boss']},
+];
+
+const RANKS = [[1,'訓練生'],[3,'曹長'],[5,'少尉'],[7,'中尉'],[9,'大尉'],[11,'少佐'],[13,'中佐'],[15,'エース']];
+const SKILLS = [
+  {id:'scan',   lv:3, name:'解析スキャン',     desc:'選択肢を2つに絞る（1戦闘に1回）'},
+  {id:'shield', lv:5, name:'エネルギーシールド', desc:'次に受けるダメージを0にする（1戦闘に1回）'},
+  {id:'repair', lv:8, name:'緊急リペア',       desc:'HPを最大値の40%回復（1戦闘に1回）'},
+];
+
+const maxHp  = lv => 40 + (lv-1)*8;
+const atkOf  = lv => 10 + (lv-1)*3;
+const needExp= lv => 50 + lv*30;
+const rankOf = lv => RANKS.filter(r=>lv>=r[0]).pop()[1];
+
+/* ============================================================
+   セーブデータ
+   ============================================================ */
+let S = null;
+function newSave(){ return {v:1, lv:1, exp:0, sectors:[0,0,0,0,0,0,0], st:{}, sound:true, wins:0, cleared:false}; }
+function load(){ try{ const d = JSON.parse(localStorage.getItem(SAVE_KEY)); return d && d.v===1 ? d : null; }catch(e){ return null; } }
+function save(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(S)); }catch(e){} }
+
+/* ============================================================
+   小さな道具
+   ============================================================ */
+const app = document.getElementById('app');
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const show = html => {
+  app.innerHTML = html; window.scrollTo(0,0);
+  const d = load();
+  document.title = `情報戦線${(S && S.name) || (d && d.name) || 'ニコ'} ― 全商 情報処理検定2級 ビジネス情報部門 用語RPG`;
+};
+const DEFAULT_NAME = 'ニコ', NAME_MAX = 10;
+const PN = () => (S && S.name) || DEFAULT_NAME;   // パイロット名
+const stOf = t => S.st[t.term];
+const isWeak = t => { const s = stOf(t); return !!s && s.w>0 && s.k<2; };
+const isGot = t => { const s = stOf(t); return !!s && s.c>0; };
+const isMaster = t => { const s = stOf(t); return !!s && s.c>=3 && !isWeak(t); };
+// 意味の文の中に答えの用語そのものが入っていたら伏せる
+const maskMean = t => t.term.length>=2 ? t.mean.split(t.term).join('〇〇') : t.mean;
+const areaTerms = area => area ? TERMS.filter(t=>t.area===area) : TERMS;
+
+/* ---------- 効果音 ---------- */
+let AC = null;
+function tone(freq, dur, type='square', vol=.05, slide=0, delay=0){
+  if(S && !S.sound) return;
+  try{
+    AC = AC || new (window.AudioContext||window.webkitAudioContext)();
+    const t0 = AC.currentTime + delay;
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t0);
+    if(slide) o.frequency.linearRampToValueAtTime(Math.max(30,freq+slide), t0+dur);
+    g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(.0001, t0+dur);
+    o.connect(g).connect(AC.destination); o.start(t0); o.stop(t0+dur+.02);
+  }catch(e){}
+}
+const sfx = {
+  beam(){ tone(1400,.18,'sawtooth',.035,-1000); },
+  hit(){ tone(160,.22,'square',.05,-90,.12); },
+  crit(){ tone(1800,.1,'square',.03,0,.1); tone(2400,.12,'square',.03,0,.18); },
+  dmg(){ tone(110,.4,'sawtooth',.07,-60); },
+  ng(){ tone(260,.12,'square',.04); tone(190,.25,'square',.04,0,.12); },
+  boom(){ tone(80,.7,'sawtooth',.08,-50); tone(60,.8,'triangle',.08,-30,.05); },
+  lv(){ [523,659,784,1046].forEach((f,i)=>tone(f,.16,'square',.045,0,i*.11)); },
+  click(){ tone(900,.05,'square',.02); },
+  win(){ [784,988,1175,1568].forEach((f,i)=>tone(f,.18,'triangle',.06,0,i*.12)); },
+};
+
+/* ============================================================
+   敵メカ（SVG）
+   ============================================================ */
+function mecha(kind, c){
+  const dark = 'rgba(0,0,0,.35)', light = 'rgba(255,255,255,.25)';
+  const eye = (x,y,w) => `<rect x="${x-w/2}" y="${y-5}" width="${w}" height="10" rx="5" fill="#120a14"/>
+    <g class="eye"><circle cx="${x}" cy="${y}" r="5" fill="#ff2e63"/><circle cx="${x}" cy="${y}" r="10" fill="#ff2e63" opacity=".35"/></g>`;
+  const S2 = {
+    drone: `<g>
+      <polygon points="20,95 75,80 75,120" fill="#5a6479"/><polygon points="180,95 125,80 125,120" fill="#5a6479"/>
+      <polygon points="20,95 75,80 75,92" fill="${light}"/><polygon points="180,95 125,80 125,92" fill="${light}"/>
+      <circle cx="100" cy="100" r="46" fill="${c}"/><circle cx="100" cy="100" r="46" fill="url(#sh)"/>
+      <circle cx="100" cy="100" r="30" fill="none" stroke="${dark}" stroke-width="4"/>
+      ${eye(100,100,40)}
+      <rect x="94" y="142" width="12" height="22" fill="#5a6479"/><polygon points="88,164 112,164 100,182" fill="#ff9a3c" opacity=".8"/></g>`,
+    walker: `<g>
+      <rect x="62" y="118" width="22" height="56" fill="#4f586b"/><rect x="116" y="118" width="22" height="56" fill="#4f586b"/>
+      <polygon points="56,174 90,174 92,188 52,188" fill="${c}"/><polygon points="110,174 144,174 148,188 108,188" fill="${c}"/>
+      <polygon points="60,62 140,62 132,124 68,124" fill="${c}"/><polygon points="60,62 140,62 132,124 68,124" fill="url(#sh)"/>
+      <rect x="86" y="80" width="28" height="26" fill="${dark}"/>
+      <ellipse cx="48" cy="70" rx="24" ry="18" fill="${c}"/><ellipse cx="152" cy="70" rx="24" ry="18" fill="${c}"/>
+      <ellipse cx="48" cy="66" rx="24" ry="8" fill="${light}"/><ellipse cx="152" cy="66" rx="24" ry="8" fill="${light}"/>
+      <rect x="34" y="84" width="16" height="44" fill="#4f586b"/><rect x="150" y="84" width="16" height="44" fill="#4f586b"/>
+      <rect x="158" y="118" width="40" height="10" fill="#2e3442"/><rect x="190" y="114" width="8" height="18" fill="#2e3442"/>
+      <path d="M72 58 Q100 14 128 58 Z" fill="${c}"/><path d="M72 58 Q100 14 128 58 Z" fill="url(#sh)"/>
+      ${eye(100,44,44)}
+      <path d="M86 58 q4 10 0 16 M114 58 q-4 10 0 16" stroke="#4f586b" stroke-width="5" fill="none"/></g>`,
+    turret: `<g>
+      <polygon points="40,184 160,184 140,140 60,140" fill="#4f586b"/><polygon points="40,184 160,184 154,170 46,170" fill="${dark}"/>
+      <rect x="62" y="70" width="18" height="70" fill="#2e3442" transform="rotate(-12 71 140)"/>
+      <rect x="120" y="70" width="18" height="70" fill="#2e3442" transform="rotate(12 129 140)"/>
+      <rect x="58" y="56" width="26" height="14" fill="${c}" transform="rotate(-12 71 140)"/>
+      <rect x="116" y="56" width="26" height="14" fill="${c}" transform="rotate(12 129 140)"/>
+      <path d="M52 146 Q100 60 148 146 Z" fill="${c}"/><path d="M52 146 Q100 60 148 146 Z" fill="url(#sh)"/>
+      ${eye(100,118,50)}</g>`,
+    ship: `<g>
+      <polygon points="8,100 150,58 192,100 150,142" fill="${c}"/><polygon points="8,100 150,58 192,100" fill="${light}"/>
+      <polygon points="8,100 150,142 192,100" fill="${dark}"/>
+      <rect x="110" y="64" width="40" height="20" fill="#4f586b"/><rect x="116" y="68" width="28" height="6" fill="#9fd0ff" opacity=".8"/>
+      <rect x="150" y="84" width="34" height="10" fill="#2e3442"/><rect x="150" y="106" width="34" height="10" fill="#2e3442"/>
+      <circle cx="190" cy="89" r="6" fill="#ff9a3c" opacity=".85"/><circle cx="190" cy="111" r="6" fill="#ff9a3c" opacity=".85"/>
+      ${eye(70,100,46)}</g>`,
+    boss: `<g>
+      <rect x="54" y="128" width="30" height="58" fill="#3d4454"/><rect x="116" y="128" width="30" height="58" fill="#3d4454"/>
+      <polygon points="46,186 92,186 96,198 40,198" fill="${c}"/><polygon points="108,186 154,186 160,198 104,198" fill="${c}"/>
+      <polygon points="18,48 62,58 54,104 6,90" fill="${c}"/><polygon points="182,48 138,58 146,104 194,90" fill="${c}"/>
+      <polygon points="18,48 2,22 40,52" fill="#3d4454"/><polygon points="182,48 198,22 160,52" fill="#3d4454"/>
+      <rect x="14" y="98" width="26" height="56" fill="#3d4454"/><rect x="160" y="98" width="26" height="56" fill="#3d4454"/>
+      <polygon points="54,56 146,56 136,134 64,134" fill="${c}"/><polygon points="54,56 146,56 136,134 64,134" fill="url(#sh)"/>
+      <circle cx="100" cy="94" r="16" fill="#1a0f18"/><circle cx="100" cy="94" r="10" fill="#ffd84a"><animate attributeName="r" values="8;12;8" dur="1.2s" repeatCount="indefinite"/></circle>
+      <path d="M74 54 Q100 6 126 54 Z" fill="${c}"/><polygon points="100,0 92,20 108,20" fill="#3d4454"/>
+      ${eye(100,38,40)}</g>`,
+  };
+  return `<svg viewBox="0 0 200 200"><defs><linearGradient id="sh" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient></defs>${S2[kind]||S2.drone}</svg>`;
+}
+
+/* ============================================================
+   共通パーツ
+   ============================================================ */
+function hud(){
+  const need = needExp(S.lv);
+  return `<div class="hud panel">
+    <div class="portrait"><img src="${HERO}" alt=""></div>
+    <div class="hud-main">
+      <div class="tag">PILOT DATA</div>
+      <div class="hud-name">${esc(PN())}<small>${rankOf(S.lv)}　Lv.${S.lv}</small></div>
+      <div class="muted">EXP ${S.exp} / ${need}　｜　HP ${maxHp(S.lv)}　攻撃力 ${atkOf(S.lv)}</div>
+      <div class="bar exp"><i style="width:${Math.min(100,S.exp/need*100)}%"></i></div>
+    </div>
+  </div>`;
+}
+function modal(html){
+  const d = document.createElement('div');
+  d.className = 'modal-bg';
+  d.innerHTML = `<div class="modal panel">${html}</div>`;
+  d.addEventListener('click', e => { if(e.target===d) d.remove(); });
+  document.body.appendChild(d);
+  return d;
+}
+function closeModal(){ document.querySelectorAll('.modal-bg').forEach(m=>m.remove()); }
+function cutin(html, warn, done){
+  const d = document.createElement('div');
+  d.className = 'cutin';
+  d.innerHTML = `<div class="band ${warn?'warn':''}">${html}</div>`;
+  document.body.appendChild(d);
+  setTimeout(()=>{ d.remove(); done(); }, 1800);
+}
+function sectorUnlocked(i){ return i===0 || S.sectors[i-1] >= STAGES; }
+
+/* ============================================================
+   タイトル
+   ============================================================ */
+function renderTitle(){
+  stopTimer();
+  const saved = load();
+  const hasSave = !!saved;
+  const name = (saved && saved.name) || DEFAULT_NAME;
+  // 名前が長いときは、1行に収まるように文字を小さくする
+  const len = 4 + [...name].length;
+  show(`<div class="title-screen">
+    <div class="logo">
+      <div class="logo-sub">全商 情報処理検定 2級 ビジネス情報部門　用語RPG</div>
+      <h1 style="font-size:min(84px, calc(88vw / ${len}))">情報戦線<b>${esc(name)}</b></h1>
+      <div class="logo-en">TERM FRONTIER</div>
+      <div class="stripes"><i style="background:var(--blue)"></i><i style="background:var(--white)"></i><i style="background:var(--red)"></i><i style="background:var(--yellow)"></i></div>
+    </div>
+    <div class="hero-frame"><img src="${HERO}" alt=""></div>
+    <div class="title-btns">
+      ${hasSave?`<button class="btn yellow" onclick="continueGame()">▶ つづきから</button>`:''}
+      <button class="btn ${hasSave?'':'yellow'}" onclick="newGame()">はじめから</button>
+      <button class="btn ghost" onclick="howTo()">あそびかた</button>
+    </div>
+    <div class="muted">収録用語 ${TERMS.length}語</div>
+  </div>`);
+}
+function newGame(){
+  if(load() && !confirm('いまの記録を消して、はじめからにしますか？')) return;
+  askName(true);
+}
+// パイロット名の入力（isNew: はじめから / false: 設定から変更）
+function askName(isNew){
+  const cur = isNew ? DEFAULT_NAME : PN();
+  const m = modal(`<div class="tag">PILOT REGISTRATION</div><h2>パイロット名を入力してください</h2>
+    <div class="row" style="margin:12px 0">
+      <div class="portrait"><img src="${HERO}" alt=""></div>
+      <input id="nameIn" class="name-in" maxlength="${NAME_MAX}" value="${esc(cur)}" placeholder="${DEFAULT_NAME}">
+    </div>
+    <p class="muted" style="margin:0 0 12px">${NAME_MAX}文字まで。空欄のときは「${DEFAULT_NAME}」になります。あとから設定で変更できます。</p>
+    <div class="row" style="justify-content:center"><button class="btn yellow" id="nameOk">決定</button><button class="btn ghost" onclick="closeModal()">やめる</button></div>`);
+  const inp = $('nameIn');
+  inp.focus(); inp.select();
+  const ok = () => {
+    const name = inp.value.trim().slice(0, NAME_MAX) || DEFAULT_NAME;
+    m.remove();
+    if(isNew){
+      S = newSave(); S.name = name; save();
+      cutin(`<img src="${HERO}" alt=""><div class="cut-text">パイロット ${esc(name)}、着任しました！</div>`, false, renderMap);
+    }else{
+      S.name = name; save(); renderSettings();
+    }
+  };
+  $('nameOk').onclick = ok;
+  inp.addEventListener('keydown', e => { if(e.key==='Enter' && !e.isComposing) ok(); });
+}
+function continueGame(){ S = load() || newSave(); renderMap(); }
+function howTo(){
+  modal(`<div class="tag">MANUAL</div><h2>あそびかた</h2>
+  <div style="line-height:1.85;font-size:14.5px">
+  ・星図から<b>宙域（セクター）</b>を選んで出撃します。1つの宙域は<b>5回の戦闘＋ボス戦</b>です。<br>
+  ・用語の問題に<b>4択</b>で答えます。正解するとビームで攻撃、まちがえると敵の反撃を受けます。<br>
+  ・<b>${CRIT_TIME}秒以内</b>に正解するとクリティカル！連続で正解するとコンボでダメージが上がります。<br>
+  ・正解するとゲージがたまり、満タンで<b>フルバースト</b>（次の正解が3倍ダメージ）が使えます。<br>
+  ・レベルが上がるとHPと攻撃力が上がり、<b>スキル</b>を覚えます。<br>
+  ・正解した用語は<b>データバンク</b>に登録され、3回正解で<b>MASTER</b>です。<br>
+  ・まちがえた用語は「苦手」として、そのあとの問題に多く出ます。<b>母艦のシミュレーター</b>で集中練習もできます。<br>
+  ・パソコンでは、数字キー<b>1〜4</b>で答え、<b>Enter</b>で次へ進めます。<br>
+  ・記録はこのブラウザに自動で保存されます。
+  </div><div class="center" style="margin-top:14px"><button class="btn" onclick="closeModal()">閉じる</button></div>`);
+}
+
+/* ============================================================
+   星図（マップ）
+   ============================================================ */
+function renderMap(){
+  stopTimer();
+  const cards = SECTORS.map((s,i)=>{
+    const locked = !sectorUnlocked(i);
+    const prog = S.sectors[i];
+    const pool = areaTerms(s.area);
+    const got = pool.filter(isGot).length;
+    const status = locked ? 'LOCKED' : prog>=STAGES ? '制圧済み' : prog>0 ? `進行中 ${prog}/${STAGES}` : '出撃可能';
+    return `<button class="sector ${locked?'locked':''}" style="--c:${s.color}" onclick="openSector(${i})">
+      <div class="tag">${s.code}</div>
+      <div class="st-title">${esc(s.title)}</div>
+      <div class="st-area">${s.area?esc(s.area):'全範囲から出題'}</div>
+      <div class="pips">${Array.from({length:STAGES},(_,k)=>`<i class="${k<prog?'on':''}"></i>`).join('')}</div>
+      <div class="st-foot"><span class="st-status">${status}</span><span>登録 ${got}/${pool.length}</span></div>
+    </button>`;
+  }).join('');
+  show(`${hud()}
+    <div class="panel" style="padding:12px 16px">
+      <div class="tag">STAR CHART</div><h2 style="margin-bottom:0">星図 ― 出撃する宙域を選んでください</h2>
+      <div class="map">${cards}</div>
+    </div>
+    <div class="nav" style="margin-top:12px">
+      <button class="btn" onclick="renderShip()">母艦（訓練・ステータス）</button>
+      <button class="btn" onclick="renderBank()">データバンク</button>
+      <button class="btn ghost" onclick="renderSettings()">設定</button>
+      <button class="btn ghost" onclick="renderTitle()">タイトルへ</button>
+    </div>`);
+}
+function openSector(i){
+  const s = SECTORS[i];
+  if(!sectorUnlocked(i)){ modal(`<div class="tag">LOCKED</div><h2>まだ出撃できません</h2><p>前の宙域のボスを倒すと解放されます。</p><div class="center"><button class="btn" onclick="closeModal()">OK</button></div>`); return; }
+  const prog = S.sectors[i];
+  const start = prog>=STAGES ? 0 : prog;
+  const pool = areaTerms(s.area);
+  const list = [...s.enemies, s.boss].map((e,k)=>`<div style="${k<start?'opacity:.35':''}">${mecha(e[1],s.color)}${k===STAGES-1?'<b style="color:#ff7b7d">BOSS</b> ':''}${esc(e[0])}</div>`).join('');
+  modal(`<div class="tag" style="color:${s.color}">${s.code} BRIEFING</div><h2>${esc(s.title)}</h2>
+    <div class="muted">出題範囲：${s.area?esc(s.area):'全範囲'}（${pool.length}語）　登録 ${pool.filter(isGot).length}　苦手 ${pool.filter(isWeak).length}</div>
+    <div class="enemy-list">${list}</div>
+    <p style="font-size:14px">${prog>=STAGES?'この宙域は制圧済みです。もう一度、最初から出撃できます。':`STAGE ${start+1} から出撃します。`}<br>出撃するとHPは満タンになります。</p>
+    <div class="row" style="justify-content:center"><button class="btn red" onclick="closeModal();startSortie(${i})">出撃する</button><button class="btn ghost" onclick="closeModal()">やめる</button></div>`);
+}
+
+/* ============================================================
+   出撃・バトル
+   ============================================================ */
+let R = null;   // 出撃中の状態（宙域・ステージ・HP）
+let B = null;   // 戦闘中の状態
+let timerId = null;
+
+function startSortie(sec){
+  const prog = S.sectors[sec];
+  R = {sec, stage: prog>=STAGES ? 0 : prog, hp: maxHp(S.lv)};
+  sfx.click();
+  cutin(`<img src="${HERO}" alt=""><div class="cut-text">${esc(PN())}、出撃します！</div>`, false, startBattle);
+}
+
+function startBattle(){
+  const s = SECTORS[R.sec];
+  const boss = R.stage === STAGES-1;
+  const e = boss ? s.boss : s.enemies[R.stage];
+  const eLv = 1 + R.sec*2;                      // この宙域で想定しているレベル
+  const hp  = Math.round(atkOf(eLv) * HITS * (boss?3.5:1));
+  const eatk= Math.round(maxHp(eLv)/4 * (boss?1.2:1));
+  B = {sim:false, sec:R.sec, boss, name:e[0], kind:e[1], color:s.color, hp, maxHp:hp, eatk,
+       pool: areaTerms(s.area).length ? areaTerms(s.area) : TERMS,
+       used:new Set(), log:[], combo:0, maxCombo:0, gauge:0, burst:false,
+       skillUsed:{}, shieldOn:false, exp:0, n:0};
+  if(boss){
+    cutin(`<div class="cut-text">⚠ WARNING ⚠<br>大型機 接近中</div>`, true, ()=>{ renderBattle(); nextQ(); });
+  }else{ renderBattle(); nextQ(); }
+}
+
+function startSim(kind){
+  closeModal();
+  let pool = kind==='weak' ? TERMS.filter(isWeak) : kind==='new' ? TERMS.filter(t=>!isGot(t)) : TERMS;
+  if(!pool.length){ modal(`<h2>対象の用語がありません</h2><p>${kind==='weak'?'苦手な用語はありません。すばらしい！':'すべての用語を登録済みです。'}</p><div class="center"><button class="btn" onclick="closeModal()">OK</button></div>`); return; }
+  R = null;
+  B = {sim:true, simKind:kind, sec:-1, boss:false, name:'訓練用ターゲット', kind:'drone', color:'#8ea3c4',
+       hp:SIM_COUNT, maxHp:SIM_COUNT, eatk:0, pool, used:new Set(), log:[], combo:0, maxCombo:0, gauge:0, burst:false,
+       skillUsed:{}, shieldOn:false, exp:0, n:0};
+  renderBattle(); nextQ();
+}
+
+function renderBattle(){
+  const s = B.sim ? {code:'SIMULATOR'} : SECTORS[B.sec];
+  show(`<div class="battle" id="battle">
+    <div class="b-top panel">
+      <div class="grow">
+        <div class="tag">${s.code}${B.sim?' ／ 母艦シミュレーター':` ／ STAGE ${R.stage+1}/${STAGES}`}${B.boss?' ／ <span style="color:#ff7b7d">BOSS</span>':''}</div>
+        <div class="e-name">${esc(B.name)}</div>
+        <div class="bar ehp"><i id="ehp"></i></div>
+      </div>
+      <button class="btn ghost small" onclick="retreat()">${B.sim?'終了':'撤退'}</button>
+    </div>
+    <div class="field" id="field"><div class="reticle"></div><div class="enemy ${B.boss?'boss':''}" id="enemy">${mecha(B.kind,B.color)}</div></div>
+    <div class="b-mid">
+      <div class="pilot panel">
+        <div class="portrait"><img src="${HERO}" alt=""></div>
+        <div class="info">
+          <div class="line"><b>${esc(PN())}　Lv.${S.lv}</b><span id="phpt"></span></div>
+          <div class="bar hp" id="phpbar"><i id="php"></i></div>
+          <div class="line" style="margin-top:4px"><span class="tag" style="font-size:10px">BURST GAUGE</span><span class="combo" id="combo"></span></div>
+          <div class="bar gauge" id="gbar"><i id="gauge"></i></div>
+        </div>
+      </div>
+      <div class="skills" id="skills"></div>
+    </div>
+    <div class="qpanel panel" id="qpanel"></div>
+  </div>`);
+  updateBars();
+}
+
+function updateBars(){
+  if(!B) return;
+  $('ehp').style.width = Math.max(0, B.hp/B.maxHp*100) + '%';
+  if(B.sim){
+    $('phpt').textContent = `訓練 ${Math.min(B.n,SIM_COUNT)}/${SIM_COUNT}問`;
+    $('php').style.width = '100%';
+  }else{
+    const mh = maxHp(S.lv);
+    $('phpt').textContent = `HP ${Math.max(0,R.hp)}/${mh}${B.shieldOn?'　🛡':''}`;
+    $('php').style.width = Math.max(0,R.hp/mh*100) + '%';
+    $('phpbar').classList.toggle('low', R.hp/mh < .3);
+  }
+  $('gauge').style.width = B.gauge + '%';
+  $('gbar').classList.toggle('full', B.gauge>=100);
+  $('combo').textContent = B.burst ? 'BURST READY!' : B.combo>=2 ? `${B.combo} COMBO` : '';
+  renderSkills();
+}
+
+function renderSkills(){
+  const el = $('skills'); if(!el) return;
+  const active = B.q && !B.q.done;
+  const btns = SKILLS.map(sk=>{
+    const locked = S.lv < sk.lv;
+    const used = B.skillUsed[sk.id];
+    const dis = locked || used || !active || (B.sim && sk.id!=='scan') || (sk.id==='shield' && B.shieldOn);
+    return `<button class="skill" ${dis?'disabled':''} onclick="useSkill('${sk.id}')">${sk.name}<small>${locked?`Lv.${sk.lv}で使用可能`:used?'使用済み':sk.desc}</small></button>`;
+  });
+  btns.push(`<button class="skill burst ${B.burst?'armed':''}" ${(B.gauge<100||B.burst||!active)?'disabled':''} onclick="useSkill('burst')">フルバースト<small>${B.burst?'次の正解が3倍ダメージ！':'ゲージ満タンで使用可能'}</small></button>`);
+  el.innerHTML = btns.join('');
+}
+
+function useSkill(id){
+  if(!B || !B.q || B.q.done) return;
+  sfx.click();
+  if(id==='burst'){ if(B.gauge<100) return; B.gauge=0; B.burst=true; }
+  else if(id==='scan'){
+    B.skillUsed.scan = true;
+    const wrong = B.q.choices.map((c,i)=>i).filter(i=>B.q.choices[i].term!==B.q.t.term);
+    shuffle(wrong).slice(0,2).forEach(i=>{ const b=$('ch'+i); b.classList.add('gone'); b.disabled=true; B.q.gone.push(i); });
+  }
+  else if(id==='shield'){ B.skillUsed.shield = true; B.shieldOn = true; }
+  else if(id==='repair'){ B.skillUsed.repair = true; R.hp = Math.min(maxHp(S.lv), R.hp + Math.round(maxHp(S.lv)*.4)); }
+  updateBars();
+}
+
+/* ---------- 出題 ---------- */
+function weightOf(t){
+  const s = stOf(t);
+  let w = 1;
+  if(!s || s.c===0) w += 2;      // まだ正解していない用語
+  if(isWeak(t)) w += 4;          // 苦手な用語は多めに出す
+  if(isMaster(t)) w *= .5;       // マスター済みは少なめ
+  return w;
+}
+function pickTerm(){
+  let cand = B.pool.filter(t=>!B.used.has(t.term));
+  if(!cand.length){ B.used.clear(); cand = B.pool.slice(); }
+  let total = cand.reduce((a,t)=>a+weightOf(t),0), r = Math.random()*total;
+  for(const t of cand){ r -= weightOf(t); if(r<=0) return t; }
+  return cand[cand.length-1];
+}
+function makeChoices(t){
+  // まちがいの選択肢は、同じエリアのほかの用語から選ぶ
+  let others = shuffle(TERMS.filter(x=>x.area===t.area && x.term!==t.term));
+  if(others.length<3) others = others.concat(shuffle(TERMS.filter(x=>x.area!==t.area)));
+  return shuffle([t, ...others.slice(0,3)]);
+}
+function nextQ(){
+  const t = pickTerm();
+  B.used.add(t.term);
+  B.n++;
+  B.q = {t, mode: Math.random()<.5?'A':'B', choices: makeChoices(t), start: Date.now(), done:false, gone:[]};
+  const q = B.q;
+  $('qpanel').innerHTML = `
+    <div class="q-head"><span class="tag">QUESTION ${B.sim?`${B.n}/${SIM_COUNT}`:''} ▶ ${q.mode==='A'?'この説明にあてはまる用語は？':'この用語の意味は？'}</span></div>
+    <div class="q-text ${q.mode}">${q.mode==='A' ? esc(maskMean(t)) : esc(t.term)}</div>
+    <div class="timer" id="timer"><i id="tbar"></i></div>
+    <div class="choices ${q.mode}">${q.choices.map((c,i)=>`<button class="ch" id="ch${i}" onclick="answer(${i})"><span class="k">${i+1}</span><span>${q.mode==='A'?esc(c.term):esc(maskMean(c))}</span></button>`).join('')}</div>
+    <div id="fb"></div>`;
+  updateBars();
+  startTimer();
+}
+
+/* ---------- 制限時間 ---------- */
+function startTimer(){
+  stopTimer();
+  timerId = setInterval(()=>{
+    if(!B || !B.q || B.q.done){ stopTimer(); return; }
+    const left = 1 - (Date.now()-B.q.start)/1000/TIME_LIMIT;
+    const bar = $('tbar'); if(!bar){ stopTimer(); return; }
+    bar.style.transform = `scaleX(${Math.max(0,left)})`;
+    $('timer').classList.toggle('warn', left < .25);
+    if(left<=0) answer(-1);
+  }, 100);
+}
+function stopTimer(){ if(timerId){ clearInterval(timerId); timerId=null; } }
+
+/* ---------- 回答 ---------- */
+function record(t, ok){
+  const s = S.st[t.term] || (S.st[t.term] = {c:0,w:0,k:0});
+  if(ok){ s.c++; s.k++; } else { s.w++; s.k=0; }
+  save();
+}
+function answer(i){
+  if(!B || !B.q || B.q.done) return;
+  const q = B.q; q.done = true; stopTimer();
+  const pick = i>=0 ? q.choices[i] : null;
+  const ok = !!pick && pick.term===q.t.term;
+  record(q.t, ok);
+  B.log.push({t:q.t, ok});
+  q.choices.forEach((c,k)=>{ const b=$('ch'+k); b.disabled=true; if(c.term===q.t.term) b.classList.add('correct'); else if(k===i) b.classList.add('wrong'); });
+
+  const fb = $('fb');
+  if(ok){
+    B.combo++; B.maxCombo = Math.max(B.maxCombo,B.combo);
+    const sec = (Date.now()-q.start)/1000;
+    const crit = sec <= CRIT_TIME;
+    let dmg;
+    if(B.sim){ dmg = 1; B.exp += 4; }
+    else{
+      dmg = Math.round(atkOf(S.lv) * (1+Math.min(B.combo-1,5)*.1) * (crit?1.3:1) * (B.burst?3:1));
+      B.exp += 8 + B.sec*2;
+    }
+    const wasBurst = B.burst; B.burst = false;
+    B.gauge = Math.min(100, B.gauge + 20);
+    B.hp -= dmg;
+    fireBeam(B.sim ? '' : dmg, crit, wasBurst);
+    fb.innerHTML = `<div class="fb ok"><b class="big">命中！</b>${crit?'<b style="color:var(--yellow)">CRITICAL!</b> ':''}<span class="term">${esc(q.t.term)}</span><br>${esc(q.t.mean)}
+      <div class="next"><button class="btn small" onclick="advance()">次へ ▶</button></div></div>`;
+    B.autoT = setTimeout(advance, 2600);
+  }else{
+    B.combo = 0;
+    let dmg = 0;
+    if(!B.sim){ dmg = B.shieldOn ? 0 : B.eatk; B.shieldOn = false; R.hp -= dmg; }
+    enemyAttack(dmg);
+    fb.innerHTML = `<div class="fb ng"><b class="big">${i<0?'時間切れ…':B.sim?'不正解…':dmg===0?'シールドで防いだ！':'被弾…'}</b>正解は <span class="term">${esc(q.t.term)}</span><br>${esc(q.t.mean)}
+      ${pick?`<p class="sub">あなたが選んだ「${esc(pick.term)}」は：${esc(pick.mean)}</p>`:''}
+      <div class="next"><button class="btn small" onclick="advance()">次へ ▶</button></div></div>`;
+  }
+  updateBars();
+  fb.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+function advance(){
+  if(!B || !B.q || !B.q.done || B.q.advanced) return;
+  B.q.advanced = true;
+  clearTimeout(B.autoT);
+  if(B.sim){ if(B.n >= SIM_COUNT) return simEnd(); return nextQ(); }
+  if(B.hp <= 0) return victory();
+  if(R.hp <= 0) return defeat();
+  nextQ();
+}
+
+/* ---------- 演出 ---------- */
+function fireBeam(dmg, crit, burst){
+  const f = $('field'); if(!f) return;
+  const beam = document.createElement('div'); beam.className='beam';
+  if(burst){ beam.style.height='14px'; beam.style.boxShadow='0 0 20px #ffd84a,0 0 40px #ff5ad1'; }
+  f.appendChild(beam); setTimeout(()=>beam.remove(), 400);
+  sfx.beam(); sfx.hit(); if(crit) sfx.crit();
+  setTimeout(()=>{
+    const en = $('enemy'); if(!en) return;
+    en.classList.remove('hit'); void en.offsetWidth; en.classList.add('hit');
+    if(dmg!==''){
+      const n = document.createElement('div');
+      n.className = 'dmgnum' + (crit||burst?' crit':'');
+      n.style.left = (45+Math.random()*15)+'%'; n.style.top = (20+Math.random()*20)+'%';
+      n.innerHTML = `${dmg}${burst?'<small>FULL BURST</small>':crit?'<small>CRITICAL</small>':''}`;
+      f.appendChild(n); setTimeout(()=>n.remove(), 1000);
+    }
+  }, 220);
+}
+function enemyAttack(dmg){
+  sfx.ng();
+  if(B.sim) return;
+  setTimeout(()=>{
+    if(dmg>0){
+      sfx.dmg();
+      const bt = $('battle'); if(bt){ bt.classList.remove('shake'); void bt.offsetWidth; bt.classList.add('shake'); }
+      const r = document.createElement('div'); r.className='redflash'; document.body.appendChild(r); setTimeout(()=>r.remove(),500);
+    }
+  }, 150);
+}
+function explodeEnemy(done){
+  const en = $('enemy'), f = $('field');
+  sfx.boom();
+  if(en) en.classList.add('dead');
+  if(f){ const b=document.createElement('div'); b.className='boom'; f.appendChild(b); }
+  setTimeout(done, 1000);
+}
+
+/* ---------- レベルアップ ---------- */
+function gainExp(n){
+  S.exp += n;
+  const ups = [];
+  while(S.exp >= needExp(S.lv)){ S.exp -= needExp(S.lv); S.lv++; ups.push(S.lv); }
+  save();
+  return ups;
+}
+function levelUpHtml(ups){
+  if(!ups.length) return '';
+  const lv = ups[ups.length-1];
+  const newSkills = SKILLS.filter(sk=>ups.includes(sk.lv));
+  const rankUp = RANKS.find(r=>ups.includes(r[0]));
+  return `<div class="levelup"><b>LEVEL UP!</b><div>Lv.${lv} になった！　HP ${maxHp(lv)}／攻撃力 ${atkOf(lv)}</div>
+    ${rankUp?`<div>階級が <b style="font-size:18px">${rankUp[1]}</b> に昇進！</div>`:''}
+    ${newSkills.map(sk=>`<div>新スキル「<b style="font-size:16px">${sk.name}</b>」を覚えた！</div>`).join('')}</div>`;
+}
+function logHtml(){
+  return `<ul class="log">${B.log.map(l=>`<li class="${l.ok?'':'ng'}">${l.ok?'○':'×'} <b>${esc(l.t.term)}</b>${l.ok?'':`<div class="m">${esc(l.t.mean)}</div>`}</li>`).join('')}</ul>`;
+}
+
+/* ---------- 戦闘終了 ---------- */
+function victory(){
+  stopTimer();
+  explodeEnemy(()=>{
+    const bonus = (20 + B.sec*10) * (B.boss?3:1);
+    const total = B.exp + bonus;
+    const ups = gainExp(total);
+    if(ups.length) R.hp = maxHp(S.lv);
+    S.wins++;
+    S.sectors[B.sec] = Math.max(S.sectors[B.sec], R.stage+1);
+    const final = B.boss && B.sec===SECTORS.length-1;
+    if(final) S.cleared = true;
+    save();
+    const correct = B.log.filter(l=>l.ok).length;
+    let btns;
+    if(B.boss){
+      btns = `<button class="btn yellow" onclick="renderMap()">星図へ戻る</button>`;
+    }else{
+      R.hp = Math.min(maxHp(S.lv), R.hp + Math.round(maxHp(S.lv)*.25));
+      btns = `<button class="btn red" onclick="R.stage++;startBattle()">次の戦闘へ（STAGE ${R.stage+2}）</button><button class="btn ghost" onclick="renderMap()">帰艦する</button>`;
+    }
+    ups.length ? sfx.lv() : sfx.win();
+    show(`<div class="panel result win">
+      <div class="tag">MISSION REPORT</div>
+      <h2>${final?'全宙域 制圧完了！':B.boss?'宙域制圧！':'敵機撃破！'}</h2>
+      ${final?`<p style="line-height:1.8">おめでとうございます！${esc(PN())}は最終要塞を攻略しました。<br>データバンクで、全用語の<b>MASTER</b>をめざしましょう。</p>`:''}
+      ${B.boss&&!final&&B.sec+1<SECTORS.length?`<p>次の宙域「<b>${esc(SECTORS[B.sec+1].title)}</b>」が解放されました！</p>`:''}
+      <div class="stat-grid">
+        <div class="stat"><div class="tag">正解</div><div class="v">${correct}/${B.log.length}</div></div>
+        <div class="stat"><div class="tag">最大コンボ</div><div class="v">${B.maxCombo}</div></div>
+        <div class="stat"><div class="tag">獲得EXP</div><div class="v">+${total}</div></div>
+        ${B.boss?'':`<div class="stat"><div class="tag">HP（25%回復）</div><div class="v">${R.hp}/${maxHp(S.lv)}</div></div>`}
+      </div>
+      ${levelUpHtml(ups)}
+      <div class="tag" style="margin-top:8px">この戦闘で出た用語</div>${logHtml()}
+      <div class="row" style="margin-top:12px">${btns}</div>
+    </div>`);
+  });
+}
+function defeat(){
+  stopTimer();
+  const ups = gainExp(B.exp);
+  sfx.boom();
+  show(`<div class="panel result lose">
+    <div class="tag">MISSION REPORT</div>
+    <h2>機体損傷 ― 帰艦します</h2>
+    <p style="line-height:1.8">HPが0になりました。ここまでの経験値（+${B.exp}）と、制圧したステージの記録は残っています。<br>
+    まちがえた用語を見直して、もう一度出撃しましょう。母艦のシミュレーターで<b>苦手な用語だけ</b>練習することもできます。</p>
+    ${levelUpHtml(ups)}
+    <div class="tag">この戦闘で出た用語</div>${logHtml()}
+    <div class="row" style="margin-top:12px"><button class="btn" onclick="renderShip()">母艦へ</button><button class="btn ghost" onclick="renderMap()">星図へ</button></div>
+  </div>`);
+}
+function simEnd(){
+  stopTimer();
+  const ups = gainExp(B.exp);
+  const correct = B.log.filter(l=>l.ok).length;
+  const kind = B.simKind;
+  B.q = null;
+  show(`<div class="panel result win">
+    <div class="tag">SIMULATOR REPORT</div>
+    <h2>訓練終了</h2>
+    <div class="stat-grid">
+      <div class="stat"><div class="tag">正解</div><div class="v">${correct}/${B.log.length}</div></div>
+      <div class="stat"><div class="tag">獲得EXP</div><div class="v">+${B.exp}</div></div>
+      <div class="stat"><div class="tag">苦手な用語</div><div class="v">${TERMS.filter(isWeak).length}</div></div>
+    </div>
+    ${levelUpHtml(ups)}
+    ${logHtml()}
+    <div class="row" style="margin-top:12px"><button class="btn red" onclick="startSim('${kind}')">もう一度</button><button class="btn" onclick="renderShip()">母艦へ</button><button class="btn ghost" onclick="renderMap()">星図へ</button></div>
+  </div>`);
+  if(ups.length) sfx.lv();
+}
+function retreat(){
+  if(B.sim){ if(B.log.length) return simEnd(); B=null; return renderShip(); }
+  if(!confirm('撤退して星図に戻りますか？（この戦闘で得た経験値は残ります）')) return;
+  stopTimer(); if(B.q) clearTimeout(B.autoT);
+  gainExp(B.exp); B = null; renderMap();
+}
+
+/* ============================================================
+   母艦
+   ============================================================ */
+function renderShip(){
+  stopTimer(); B = null;
+  const weak = TERMS.filter(isWeak).length, newer = TERMS.filter(t=>!isGot(t)).length;
+  show(`${hud()}
+  <div class="panel">
+    <div class="tag">MOTHERSHIP STELLARIS</div><h2>母艦ステラリス</h2>
+    <p class="muted" style="margin-top:0">出撃するときは、毎回HPが満タンに補給されます。</p>
+    <div class="tag" style="margin-top:6px">SIMULATOR ― シミュレーター訓練（${SIM_COUNT}問・ダメージなし）</div>
+    <div class="sim-grid">
+      <button class="btn red" onclick="startSim('weak')">苦手な用語を練習<small>対象 ${weak}語</small></button>
+      <button class="btn" onclick="startSim('new')">まだ登録していない用語<small>対象 ${newer}語</small></button>
+      <button class="btn ghost" onclick="startSim('all')">全範囲からランダム<small>対象 ${TERMS.length}語</small></button>
+    </div>
+    <div class="tag" style="margin-top:16px">SKILLS ― スキル</div>
+    <ul class="skill-list">
+      <li><b>ビームライフル</b>　正解すると攻撃。${CRIT_TIME}秒以内の正解はクリティカル（1.3倍）</li>
+      <li><b>フルバースト</b>　ゲージ満タンで使用。次の正解が3倍ダメージ</li>
+      ${SKILLS.map(sk=>`<li class="${S.lv<sk.lv?'lock':''}"><b>${sk.name}</b>　${sk.desc}${S.lv<sk.lv?`（Lv.${sk.lv}で習得）`:''}</li>`).join('')}
+    </ul>
+  </div>
+  <div class="nav" style="margin-top:12px"><button class="btn yellow" onclick="renderMap()">星図へ戻る</button><button class="btn" onclick="renderBank()">データバンク</button></div>`);
+}
+
+/* ============================================================
+   データバンク
+   ============================================================ */
+let bankArea = 'all', bankFilter = 'all';
+function renderBank(){
+  stopTimer();
+  const areas = SECTORS.filter(s=>s.area).map(s=>s.area);
+  let list = bankArea==='all' ? TERMS : TERMS.filter(t=>t.area===bankArea);
+  if(bankFilter==='got') list = list.filter(isGot);
+  if(bankFilter==='weak') list = list.filter(isWeak);
+  if(bankFilter==='new') list = list.filter(t=>!isGot(t));
+  if(bankFilter==='master') list = list.filter(isMaster);
+  const got = TERMS.filter(isGot).length, mas = TERMS.filter(isMaster).length;
+  const cards = list.map(t=>{
+    const s = stOf(t) || {c:0,w:0};
+    const g = isGot(t);
+    const badge = isWeak(t) ? '<span class="badge weak">苦手</span>' : isMaster(t) ? '<span class="badge master">★MASTER</span>' : g ? '<span class="badge got">登録</span>' : '';
+    return `<div class="card ${g?'':'lock'}"><div class="t"><span>${esc(t.term)}</span>${badge}</div>
+      <div>${g ? esc(t.mean) : '<span class="muted">（正解すると意味が登録されます）</span>'}</div>
+      <div class="cnt">${esc(t.area)}　正解 ${s.c}回／不正解 ${s.w}回</div></div>`;
+  }).join('');
+  show(`${hud()}
+  <div class="panel">
+    <div class="tag">DATA BANK</div><h2>データバンク</h2>
+    <div class="muted">登録 <b style="color:var(--white)">${got}</b>/${TERMS.length}語　｜　MASTER <b style="color:var(--yellow)">${mas}</b>語　｜　苦手 <b style="color:#ff7b7d">${TERMS.filter(isWeak).length}</b>語</div>
+    <div class="bar exp" style="margin:8px 0"><i style="width:${got/Math.max(1,TERMS.length)*100}%"></i></div>
+    <div class="tabs">${[['all','すべて'],...areas.map(a=>[a,a])].map(([k,l])=>`<button class="${bankArea===k?'on':''}" onclick="bankArea='${k}';renderBank()">${esc(l)}</button>`).join('')}</div>
+    <div class="row" style="margin-bottom:10px"><span class="muted">表示：</span>
+      <select onchange="bankFilter=this.value;renderBank()">
+        ${[['all','すべて'],['got','登録済み'],['master','MASTER'],['weak','苦手'],['new','未登録']].map(([k,l])=>`<option value="${k}" ${bankFilter===k?'selected':''}>${l}</option>`).join('')}
+      </select><span class="muted">${list.length}語</span></div>
+    <div class="bank">${cards || '<p class="muted">該当する用語はありません。</p>'}</div>
+  </div>
+  <div class="nav" style="margin-top:12px"><button class="btn yellow" onclick="renderMap()">星図へ戻る</button><button class="btn" onclick="renderShip()">母艦へ</button></div>`);
+}
+
+/* ============================================================
+   設定
+   ============================================================ */
+function renderSettings(){
+  show(`${hud()}
+  <div class="panel">
+    <div class="tag">SYSTEM</div><h2>設定</h2>
+    <div class="row" style="margin:10px 0"><span>パイロット名：<b style="color:var(--white)">${esc(PN())}</b></span>
+      <button class="btn small ghost" onclick="askName(false)">名前を変える</button></div>
+    <div class="row" style="margin:10px 0"><span>効果音：</span>
+      <button class="btn small ${S.sound?'yellow':'ghost'}" onclick="S.sound=true;save();renderSettings();sfx.click()">ON</button>
+      <button class="btn small ${S.sound?'ghost':'yellow'}" onclick="S.sound=false;save();renderSettings()">OFF</button></div>
+    <div class="stat-grid">
+      <div class="stat"><div class="tag">撃破数</div><div class="v">${S.wins}</div></div>
+      <div class="stat"><div class="tag">制圧宙域</div><div class="v">${S.sectors.filter(x=>x>=STAGES).length}/${SECTORS.length}</div></div>
+      <div class="stat"><div class="tag">登録用語</div><div class="v">${TERMS.filter(isGot).length}</div></div>
+    </div>
+    <p class="muted">記録はこのブラウザの中に保存されています。別のパソコンやブラウザでは、記録は引きつがれません。</p>
+    <button class="btn red small" onclick="resetData()">記録をすべて消す</button>
+  </div>
+  <div class="nav" style="margin-top:12px"><button class="btn yellow" onclick="renderMap()">星図へ戻る</button></div>`);
+}
+function resetData(){
+  if(!confirm('レベル・制圧状況・用語の記録をすべて消します。よろしいですか？')) return;
+  if(!confirm('本当に消しますか？元には戻せません。')) return;
+  localStorage.removeItem(SAVE_KEY); S = null; renderTitle();
+}
+
+/* ============================================================
+   キーボード操作
+   ============================================================ */
+document.addEventListener('keydown', e=>{
+  if(document.querySelector('.modal-bg')) return;
+  if(!B || !B.q) return;
+  if(!B.q.done && /^[1-4]$/.test(e.key)){
+    const i = +e.key-1;
+    if(!B.q.gone.includes(i)) answer(i);
+  }else if(B.q.done && (e.key==='Enter' || e.key===' ')){
+    e.preventDefault(); advance();
+  }
+});
+
+/* ---------- 起動 ---------- */
+if(!TERMS.length){
+  app.innerHTML = '<div class="panel" style="margin-top:40px"><h2>用語データが入っていません</h2><p>「用語リストを反映する.bat」をダブルクリックして index.html を作ってから、index.html を開いてください。</p></div>';
+}else{
+  renderTitle();
+}
+</script>
+</body>
+</html>
